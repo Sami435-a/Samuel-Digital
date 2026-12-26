@@ -186,11 +186,8 @@ section.page.active{display:block;}
 .price-card.rec{border-color:var(--blue); box-shadow:0 0 0 1px var(--blue), 0 20px 50px rgba(59,130,246,0.25);}
 .rec-badge{position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,var(--blue),var(--blue-dim)); font-size:11px; font-weight:700; letter-spacing:0.06em; padding:5px 14px; border-radius:999px; text-transform:uppercase;}
 .price-card .tier{font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:600;}
-.price-card .amount{font-family:'Space Grotesk'; font-size:30px; font-weight:700; margin:10px 0 4px;}
+.price-card .amount{font-family:'Space Grotesk'; font-size:30px; font-weight:700; margin:10px 0 20px;}
 .price-card .amount span{font-size:13px; color:var(--muted); font-weight:500;}
-.price-card .amount-eur{font-family:'Space Grotesk'; font-size:17px; font-weight:600; color:#fff; margin:0 0 20px;}
-.price-card .amount-eur .for-foreigners{color:#fff; font-weight:500; font-size:14px;}
-.price-card .amount-eur .discount-tag{color:#ef4444;}
 .price-card ul{list-style:none; margin-bottom:24px; flex:1;}
 .price-card li{display:flex; gap:10px; align-items:flex-start; font-size:13.8px; color:#c7cde0; padding:7px 0; line-height:1.4;}
 .price-card li svg{flex-shrink:0; width:16px; height:16px; color:var(--green); margin-top:2px;}
@@ -986,29 +983,29 @@ portfolio.forEach(p=>{
 /* ---------- PRICING ---------- */
 const pricingData = {
   'Website Development': [
-    {tier:'Starter', price:'25,000 ETB', priceEUR:'€350', discount:'15% OFF', features:['1–5 pages website','Mobile responsive design','Basic SEO setup','WhatsApp integration']},
-    {tier:'Business', price:'60,000 ETB', priceEUR:'€840', discount:'15% OFF', features:['Up to 10 pages','Premium custom design','Booking system integration','SEO optimized website']},
-    {tier:'Premium', price:'120,000+ ETB', priceEUR:'€1,680+', discount:'15% OFF', features:['Unlimited pages','Fully custom design','E-commerce functionality','Full website optimization','Advanced features']},
+    {tier:'Starter', price:'25,000 ETB', features:['1–5 pages website','Mobile responsive design','Basic SEO setup','WhatsApp integration']},
+    {tier:'Business', price:'60,000 ETB', features:['Up to 10 pages','Premium custom design','Booking system integration','SEO optimized website']},
+    {tier:'Premium', price:'120,000+ ETB', features:['Unlimited pages','Fully custom design','E-commerce functionality','Full website optimization','Advanced features']},
   ],
   'Mobile App Development': [
-    {tier:'Startup', price:'80,000 ETB', priceEUR:'€1,120', discount:'15% OFF', features:['Android application','Basic backend system','Clean modern UI design']},
-    {tier:'Business', price:'180,000 ETB', priceEUR:'€2,520', discount:'15% OFF', features:['Android + iOS application','User login system','Payment integration','Admin dashboard/panel']},
-    {tier:'Enterprise', price:'350,000+ ETB', priceEUR:'€4,900+', discount:'15% OFF', features:['Fully custom mobile system','Scalable backend','Advanced features','Enterprise-level solutions']},
+    {tier:'Startup', price:'80,000 ETB', features:['Android application','Basic backend system','Clean modern UI design']},
+    {tier:'Business', price:'180,000 ETB', features:['Android + iOS application','User login system','Payment integration','Admin dashboard/panel']},
+    {tier:'Enterprise', price:'350,000+ ETB', features:['Fully custom mobile system','Scalable backend','Advanced features','Enterprise-level solutions']},
   ],
   'Promotional Video': [
-    {tier:'Starter', price:'8,000 ETB', priceEUR:'€112', discount:'15% OFF', features:['Short promotional video','Professional editing','Background music']},
-    {tier:'Business', price:'18,000 ETB', priceEUR:'€252', discount:'15% OFF', features:['Cinematic promotional video','Brand-focused content','Voice-over included']},
-    {tier:'Premium', price:'35,000+ ETB', priceEUR:'€490+', discount:'15% OFF', features:['High-end video production','Advertisement-ready content','Professional storytelling']},
+    {tier:'Starter', price:'8,000 ETB', features:['Short promotional video','Professional editing','Background music']},
+    {tier:'Business', price:'18,000 ETB', features:['Cinematic promotional video','Brand-focused content','Voice-over included']},
+    {tier:'Premium', price:'35,000+ ETB', features:['High-end video production','Advertisement-ready content','Professional storytelling']},
   ],
   'Social Media Management': [
-    {tier:'Starter', price:'15,000 ETB/mo', priceEUR:'€210/mo', discount:'15% OFF', features:['8 posts per month','Basic social media management']},
-    {tier:'Growth', price:'30,000 ETB/mo', priceEUR:'€420/mo', discount:'15% OFF', features:['20 posts per month','Reels creation','Audience engagement']},
-    {tier:'Premium', price:'50,000+ ETB/mo', priceEUR:'€700+/mo', discount:'15% OFF', features:['Daily content creation','Advertisement management','Social media strategy']},
+    {tier:'Starter', price:'15,000 ETB/mo', features:['8 posts per month','Basic social media management']},
+    {tier:'Growth', price:'30,000 ETB/mo', features:['20 posts per month','Reels creation','Audience engagement']},
+    {tier:'Premium', price:'50,000+ ETB/mo', features:['Daily content creation','Advertisement management','Social media strategy']},
   ],
   'Business Combo': [
-    {tier:'Starter', price:'90,000 ETB', priceEUR:'€1,260', discount:'15% OFF', features:['Website development','Promotional videos','1 month marketing']},
-    {tier:'Growth', price:'180,000 ETB', priceEUR:'€2,520', discount:'15% OFF', features:['Professional business website','Promotional videos','Marketing services']},
-    {tier:'Ultimate', price:'400,000+ ETB', priceEUR:'€5,600+', discount:'15% OFF', features:['Complete digital business system','Custom mobile application','Website','Marketing strategy','Full digital transformation'], rec:true},
+    {tier:'Starter', price:'90,000 ETB', features:['Website development','Promotional videos','1 month marketing']},
+    {tier:'Growth', price:'180,000 ETB', features:['Professional business website','Promotional videos','Marketing services']},
+    {tier:'Ultimate', price:'400,000+ ETB', features:['Complete digital business system','Custom mobile application','Website','Marketing strategy','Full digital transformation'], rec:true},
   ],
 };
 const tabsEl = document.getElementById('pricingTabs');
@@ -1040,7 +1037,6 @@ Object.keys(pricingData).forEach((cat,i)=>{
     c.innerHTML = (p.rec?'<div class="rec-badge">Recommended</div>':'') +
       `<div class="tier">${cat} &mdash; ${p.tier}</div>
       <div class="amount">${p.price}</div>
-      ${p.priceEUR ? `<div class="amount-eur">${p.priceEUR} <span class="for-foreigners">For Foreigners</span> <span class="discount-tag">(${p.discount})</span></div>` : ''}
       <ul>${p.features.map(f=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>${f}</li>`).join('')}</ul>
       <button class="btn btn-primary btn-block" onclick="selectPackage('${cat} — ${p.tier}')">Get Started</button>`;
     grid.appendChild(c);
