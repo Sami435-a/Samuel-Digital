@@ -165,9 +165,19 @@ section.page.active{display:block;}
 .card p{font-size:13.8px; color:var(--muted); line-height:1.55;}
 
 /* PRICING */
-.pricing-tabs{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:40px;}
-.ptab{padding:9px 18px; border-radius:999px; border:1px solid var(--border); background:rgba(255,255,255,0.02); color:var(--muted); font-size:13.5px; font-weight:600;}
-.ptab.active{background:rgba(59,130,246,0.16); border-color:var(--border-hi); color:var(--white);}
+.pricing-pick{text-align:center; font-family:'Space Grotesk'; font-size:18px; font-weight:700; margin-bottom:16px;}
+.pricing-tabs{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:40px;}
+.ptab{display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px 12px; border-radius:16px; border:1.5px solid var(--border-hi); background:var(--card); color:var(--white); text-align:center; cursor:pointer; transition:transform .2s, border-color .2s, box-shadow .2s;}
+.ptab:hover{transform:translateY(-3px); border-color:var(--blue-2); box-shadow:0 10px 26px rgba(59,130,246,0.25);}
+.ptab:focus-visible{outline:3px solid var(--white); outline-offset:3px;}
+.ptab svg{width:44px; height:44px; padding:10px; border-radius:12px; background:rgba(59,130,246,0.16); color:var(--blue-2);}
+.ptab-name{font-size:14px; font-weight:700; line-height:1.35;}
+.ptab-from{font-size:12px; color:var(--muted); margin-top:auto;}
+.ptab.active{background:linear-gradient(160deg, var(--blue), var(--blue-dim)); border-color:var(--blue-2); box-shadow:0 14px 34px rgba(59,130,246,0.45);}
+.ptab.active svg{background:#fff; color:var(--blue-dim);}
+.ptab.active .ptab-from{color:#fff;}
+@media(max-width:860px){.pricing-tabs{grid-template-columns:repeat(2,1fr);} .ptab:last-child:nth-child(odd){grid-column:1/-1;}}
+@media(prefers-reduced-motion:reduce){.ptab{transition:none;} .ptab:hover{transform:none;}}
 .pricing-group{display:none;}
 .pricing-group.active{display:block;}
 .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
@@ -554,6 +564,7 @@ footer{border-top:1px solid var(--border); padding:40px 0; margin-top:20px;}
       <p>Compare packages across every service. Prices in Ethiopian Birr (ETB). Every package can be selected directly from a project request.</p>
     </div>
 
+    <p class="pricing-pick">Choose a service to see its packages</p>
     <div class="pricing-tabs" id="pricingTabs"></div>
     <div id="pricingGroups"></div>
 
@@ -959,7 +970,8 @@ services.forEach(s=>{
 
 /* ---------- PORTFOLIO ---------- */
 const portfolio = [
-  {name:'Mark Sound', desc:'A brand and product site for an audio company.', url:'https://mark-sound-sigma.vercel.app/'},
+  {name:'Mark Sound', desc:'A brand and product site for an audio company.', url:'https://mark-sound.vercel.app/'},
+  {name:'Yohan Visuals', desc:'A photography portfolio covering bakeries, Addis Ababa and church life.', url:'https://yohan-visuals.vercel.app/'},
 ];
 const pg = document.getElementById('portfolioGrid');
 portfolio.forEach(p=>{
@@ -1002,10 +1014,21 @@ const pricingData = {
 const tabsEl = document.getElementById('pricingTabs');
 const groupsEl = document.getElementById('pricingGroups');
 let firstTab = true;
-Object.keys(pricingData).forEach(cat=>{
-  const tab = document.createElement('button'); tab.className='ptab'+(firstTab?' active':''); tab.textContent=cat; tab.dataset.cat=cat;
+/* one icon per category, in pricingData order: website, mobile, video, marketing, combo */
+const pricingIcons = [
+  'M3 5h18v14H3z M3 9h18',
+  'M7 2h10v20H7z M11 18h2',
+  'M3 5h18v14H3z M10 9l5 3-5 3z',
+  'M3 10v4h4l9 5V5l-9 5z M19 9v6',
+  'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5'
+];
+Object.keys(pricingData).forEach((cat,i)=>{
+  const tab = document.createElement('button'); tab.className='ptab'+(firstTab?' active':''); tab.type='button'; tab.dataset.cat=cat; tab.setAttribute('aria-pressed', firstTab);
+  tab.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${pricingIcons[i]||pricingIcons[0]}"/></svg>
+    <span class="ptab-name">${cat}</span><span class="ptab-from">From ${pricingData[cat][0].price}</span>`;
   tab.onclick = ()=>{
-    tabsEl.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active')); tab.classList.add('active');
+    tabsEl.querySelectorAll('.ptab').forEach(t=>{ t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
+    tab.classList.add('active'); tab.setAttribute('aria-pressed','true');
     groupsEl.querySelectorAll('.pricing-group').forEach(g=>g.classList.toggle('active', g.dataset.cat===cat));
   };
   tabsEl.appendChild(tab);
